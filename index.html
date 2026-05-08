@@ -7,20 +7,30 @@
 
 <style>
 
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
-
-body{
-    margin:0;
-    font-family:'Cairo', sans-serif;
-    background:#0a0a0a;
-    color:white;
-}
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
 
 :root{
     --main:#f5c400;
+    --bg:#0a0a0a;
+    --card:#151515;
+    --border:#232323;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Cairo',sans-serif;
+    background:var(--bg);
+    color:white;
+    overflow-x:hidden;
 }
 
 /* ===== لودنق ===== */
+
 #loading{
     position:fixed;
     inset:0;
@@ -29,34 +39,46 @@ body{
     flex-direction:column;
     justify-content:center;
     align-items:center;
-    z-index:9999;
+    z-index:99999;
 }
 
 #loading img{
-    width:120px;
-    height:120px;
+    width:110px;
+    height:110px;
     border-radius:50%;
     border:2px solid var(--main);
     animation:pulse 1.5s infinite;
 }
 
+.loading-text{
+    margin-top:15px;
+    color:#ccc;
+    font-size:15px;
+    letter-spacing:1px;
+}
+
 @keyframes pulse{
     0%{transform:scale(1);}
-    50%{transform:scale(1.12);}
+    50%{transform:scale(1.08);}
     100%{transform:scale(1);}
 }
 
 /* ===== الهيدر ===== */
+
 header{
+    position:sticky;
+    top:0;
+    z-index:5000;
+    background:#101010ee;
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+    padding:12px 15px;
+}
+
+.headerTop{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:12px 20px;
-    background:#111;
-    position:sticky;
-    top:0;
-    border-bottom:1px solid #222;
-    z-index:1000;
 }
 
 .logo{
@@ -74,39 +96,56 @@ header{
 
 .logo h3{
     color:var(--main);
+    font-size:18px;
 }
 
-/* ===== القائمة الاحترافية ===== */
+/* ===== زر الموبايل ===== */
+
+.menuBtn{
+    width:42px;
+    height:42px;
+    background:#181818;
+    border:1px solid var(--border);
+    border-radius:10px;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    font-size:20px;
+}
+
+/* ===== القائمة ===== */
+
 nav{
     display:flex;
-    gap:8px;
+    gap:10px;
     align-items:center;
 }
 
 .navItem{
-    padding:8px 16px;
-    border-radius:10px;
-    background:#151515;
-    border:1px solid #222;
+    padding:10px 16px;
+    border-radius:12px;
+    background:#181818;
+    border:1px solid var(--border);
     color:#ddd;
     cursor:pointer;
-    transition:0.3s;
+    transition:.25s;
+    text-decoration:none;
+    text-align:center;
     font-size:14px;
-    user-select:none;
+    font-weight:600;
 }
 
 .navItem:hover{
     transform:translateY(-2px);
     border-color:var(--main);
     color:var(--main);
-    box-shadow:0 0 10px rgba(245,196,0,0.2);
 }
 
 .navItem.active{
     background:var(--main);
     color:#000;
-    font-weight:bold;
-    border:1px solid var(--main);
+    border-color:var(--main);
 }
 
 .navItem.admin:hover{
@@ -114,35 +153,58 @@ nav{
     color:#ff3b3b;
 }
 
-/* ===== صفحات ===== */
+/* ===== الصفحات ===== */
+
 section{
     display:none;
-    padding:40px 20px;
+    padding:20px;
+    animation:fade .3s ease;
 }
 
 section.active{
     display:block;
 }
 
-/* ===== بنر ===== */
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ===== البنر ===== */
+
+.banner{
+    width:100%;
+    overflow:hidden;
+    border-radius:18px;
+    border:1px solid var(--border);
+}
+
 .banner img{
     width:100%;
     height:420px;
     object-fit:cover;
-    border-radius:10px;
-    filter:brightness(65%);
+    display:block;
+    filter:brightness(70%);
 }
 
-/* ===== منشورات ===== */
-.post{
-    background:#1a1a1a;
-    padding:15px;
-    border-radius:10px;
-    margin-top:10px;
-    border-right:3px solid var(--main);
+/* ===== نبذة ===== */
+
+.aboutBox{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:20px;
+    line-height:2;
 }
 
 /* ===== الأشخاص ===== */
+
 .people{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
@@ -150,78 +212,137 @@ section.active{
 }
 
 .person{
-    background:#151515;
-    border-radius:12px;
+    background:var(--card);
+    border-radius:18px;
     overflow:hidden;
-    text-align:center;
+    border:1px solid var(--border);
+    transition:.3s;
+}
+
+.person:hover{
+    transform:translateY(-5px);
 }
 
 .person img{
     width:100%;
-    height:220px;
+    height:240px;
     object-fit:cover;
 }
 
+.personInfo{
+    padding:15px;
+    text-align:center;
+}
+
+.personInfo h3{
+    color:var(--main);
+}
+
+/* ===== منشورات ===== */
+
+.postsContainer{
+    margin-top:20px;
+}
+
+.post{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-right:4px solid var(--main);
+    padding:15px;
+    border-radius:14px;
+    margin-bottom:12px;
+    line-height:1.8;
+    word-wrap:break-word;
+}
+
 /* ===== لوحة التحكم ===== */
+
 #adminPanel{
     display:none;
     position:fixed;
     inset:0;
-    background:rgba(0,0,0,0.85);
-    z-index:3000;
+    background:rgba(0,0,0,.88);
+    z-index:9999;
+    overflow:auto;
+    padding:20px;
 }
 
 .panel{
-    width:90%;
+    width:100%;
     max-width:700px;
-    margin:60px auto;
+    margin:auto;
     background:#111;
+    border:1px solid var(--border);
+    border-radius:20px;
     padding:20px;
-    border-radius:12px;
-    border:1px solid #222;
+}
+
+.panel h2{
+    margin-bottom:15px;
+    color:var(--main);
 }
 
 input{
-    width:95%;
-    padding:10px;
-    margin:6px 0;
-    border-radius:6px;
+    width:100%;
+    padding:13px;
     border:none;
     outline:none;
+    background:#181818;
+    color:white;
+    border-radius:12px;
+    margin-bottom:12px;
+    font-family:'Cairo';
 }
 
 button{
-    background:var(--main);
     border:none;
-    padding:8px 12px;
-    border-radius:6px;
+    outline:none;
     cursor:pointer;
-    font-weight:600;
+    font-family:'Cairo';
+    font-weight:700;
+}
+
+.mainBtn{
+    background:var(--main);
+    color:#000;
+    padding:11px 18px;
+    border-radius:12px;
 }
 
 .delete{
-    background:red;
+    background:#ff2b2b;
     color:white;
+    padding:9px 15px;
+    border-radius:10px;
+    margin-top:10px;
 }
 
-/* ===== نافذة تسجيل الدخول ===== */
+/* ===== تسجيل دخول ===== */
+
 .modal{
     position:fixed;
     inset:0;
-    background:rgba(0,0,0,0.85);
+    background:rgba(0,0,0,.88);
     display:none;
     justify-content:center;
     align-items:center;
-    z-index:4000;
+    z-index:99999;
+    padding:20px;
 }
 
 .modalBox{
+    width:100%;
+    max-width:340px;
     background:#111;
+    border-radius:18px;
+    border:1px solid var(--border);
     padding:25px;
-    border-radius:14px;
-    width:320px;
     text-align:center;
-    border:1px solid #2a2a2a;
+}
+
+.modalBox h2{
+    color:var(--main);
+    margin-bottom:20px;
 }
 
 .inputBox{
@@ -229,34 +350,38 @@ button{
 }
 
 .inputBox input{
-    width:90%;
-    padding:10px 35px 10px 10px;
-    margin:10px 0;
-    border-radius:8px;
+    padding-left:45px;
 }
 
 .inputBox span{
     position:absolute;
-    left:10px;
-    top:50%;
+    left:15px;
+    top:42%;
     transform:translateY(-50%);
     cursor:pointer;
-    color:#aaa;
+    color:#999;
 }
 
-/* ===== موبايل ===== */
+/* ===== الجوال ===== */
+
 @media(max-width:768px){
+
+    .menuBtn{
+        display:flex;
+    }
 
     nav{
         position:absolute;
-        top:60px;
-        right:0;
-        left:0;
+        top:75px;
+        right:10px;
+        left:10px;
         background:#111;
-        flex-direction:column;
-        display:none;
+        border:1px solid var(--border);
+        border-radius:18px;
         padding:10px;
-        border-bottom:1px solid #222;
+        display:none;
+        flex-direction:column;
+        gap:10px;
     }
 
     nav.show{
@@ -265,8 +390,26 @@ button{
 
     .navItem{
         width:100%;
-        text-align:center;
+        padding:13px;
+        font-size:15px;
     }
+
+    .banner img{
+        height:220px;
+    }
+
+    section{
+        padding:15px;
+    }
+
+    .person img{
+        height:220px;
+    }
+
+    .panel{
+        padding:15px;
+    }
+
 }
 
 </style>
@@ -275,12 +418,17 @@ button{
 <body>
 
 <!-- ===== لودنق ===== -->
+
 <div id="loading">
-    <img src="https://media.discordapp.net/attachments/1501919458422165544/1501940963260498161/20260427_191947_.png?ex=69fde706&is=69fc9586&hm=fb10bf7d2b6aa57b258fbba2c5515810ee20a3b45b2d110beb70a130f1a1464a&=&format=webp&quality=lossless&width=630&height=630">
+
+<img src="https://media.discordapp.net/attachments/1501919458422165544/1501940963260498161/20260427_191947_.png">
+
 <p class="loading-text">جاري التحميل...</p>
+
 </div>
 
 <!-- ===== تسجيل دخول ===== -->
+
 <div id="loginModal" class="modal">
 
 <div class="modalBox">
@@ -288,92 +436,156 @@ button{
 <h2>لوحة التحكم</h2>
 
 <div class="inputBox">
-    <input type="password" id="pass" placeholder="رمز المرور">
-    <span onclick="togglePass()">👁️</span>
+
+<input type="password" id="pass" placeholder="رمز المرور">
+
+<span onclick="togglePass()">👁️</span>
+
 </div>
 
-<button onclick="check()">دخول</button>
-<button onclick="closeLogin()" style="background:red;">إغلاق</button>
+<button class="mainBtn" onclick="check()">دخول</button>
+
+<br><br>
+
+<button class="delete" onclick="closeLogin()">إغلاق</button>
 
 </div>
 
 </div>
 
 <!-- ===== الهيدر ===== -->
+
 <header>
 
+<div class="headerTop">
+
 <div class="logo">
-<img src="https://media.discordapp.net/attachments/1501919458422165544/1501940963260498161/20260427_191947_.png?ex=69fde706&is=69fc9586&hm=fb10bf7d2b6aa57b258fbba2c5515810ee20a3b45b2d110beb70a130f1a1464a&=&format=webp&quality=lossless&width=630&height=630">
+
+<img src="https://media.discordapp.net/attachments/1501919458422165544/1501940963260498161/20260427_191947_.png">
+
 <h3>تحديثات دربحة</h3>
+
 </div>
+
+<div class="menuBtn" onclick="toggleMenu()">☰</div>
+
+</div>
+
+<br>
 
 <nav id="nav">
 
-    <a class="navItem active" onclick="show('home', this)">الرئيسية</a>
-    <a class="navItem" onclick="show('about', this)">نبذة</a>
-    <a class="navItem" onclick="show('people', this)">الأشخاص</a>
-    <a class="navItem" onclick="show('posts', this)">المنشورات</a>
-    <a class="navItem admin" onclick="openAdmin()">لوحة التحكم</a>
+<a class="navItem active" onclick="show('home', this)">الرئيسية</a>
+
+<a class="navItem" onclick="show('about', this)">نبذة</a>
+
+<a class="navItem" onclick="show('people', this)">الأشخاص</a>
+
+<a class="navItem" onclick="show('posts', this)">المنشورات</a>
+
+<a class="navItem admin" onclick="openAdmin()">لوحة التحكم</a>
 
 </nav>
 
 </header>
 
 <!-- ===== الرئيسية ===== -->
+
 <section id="home" class="active">
 
 <div class="banner">
-<img src="https://media.discordapp.net/attachments/1501919458422165544/1501940962912374824/20260427_200155_.png?ex=69fde706&is=69fc9586&hm=a340e4be59365e757c4be7beb31fb8169451ce734057099ff443a4d4c45c8c95&=&format=webp&quality=lossless&width=1623&height=542">
+
+<img src="https://media.discordapp.net/attachments/1501919458422165544/1501940962912374824/20260427_200155_.png">
+
 </div>
 
 </section>
 
 <!-- ===== نبذة ===== -->
+
 <section id="about">
-<h2>نبذة</h2>
-<p>نقوم بتغطية الأحداث اليومية بشكل احترافي.</p>
+
+<div class="aboutBox">
+
+<h2>نبذة عنا</h2>
+
+<br>
+
+<p>
+نقوم بتغطية الأحداث اليومية والأخبار والتحديثات بشكل احترافي وسريع مع تقديم محتوى واضح ومنظم لجميع المتابعين.
+</p>
+
+</div>
+
 </section>
 
 <!-- ===== الأشخاص ===== -->
+
 <section id="people">
 
 <div class="people">
 
 <div class="person">
-<img src="https://media.discordapp.net/attachments/1495494008825315529/1501950930097274991/IMG_7472.jpg?ex=69fdf04e&is=69fc9ece&hm=50d59eb4c6609839126be98ad757a84c7d7a565c10adbdef53cbb063f9012844&=&format=webp&width=786&height=786">
+
+<img src="https://media.discordapp.net/attachments/1495494008825315529/1501950930097274991/IMG_7472.jpg">
+
+<div class="personInfo">
+
 <h3>d7m</h3>
-<p>Onwer</p>
+
+<p>Owner</p>
+
+</div>
+
 </div>
 
 <div class="person">
-<img src="https://media.discordapp.net/attachments/1495494008825315529/1501951006186147982/IMG_7381.jpg?ex=69fdf060&is=69fc9ee0&hm=b1d056e17ecac0151a77ccefcc00c63b777a171ede971420c09c2c8ddb9b797a&=&format=webp&width=746&height=786">
-<h3>Eleven </h3>
-<p>Devolper</p>
+
+<img src="https://media.discordapp.net/attachments/1495494008825315529/1501951006186147982/IMG_7381.jpg">
+
+<div class="personInfo">
+
+<h3>Eleven</h3>
+
+<p>Developer</p>
+
+</div>
+
 </div>
 
 </div>
 
 </section>
 
-<!-- ===== منشورات ===== -->
+<!-- ===== المنشورات ===== -->
+
 <section id="posts">
+
 <h2>المنشورات</h2>
-<div id="list"></div>
+
+<div class="postsContainer" id="list"></div>
+
 </section>
 
 <!-- ===== لوحة التحكم ===== -->
+
 <div id="adminPanel">
 
 <div class="panel">
 
-<h2>المدير</h2>
+<h2>لوحة المدير</h2>
 
-<input id="txt" placeholder="اكتب منشور">
-<button onclick="add()">إضافة</button>
+<input id="txt" placeholder="اكتب منشور جديد">
 
-<hr>
+<button class="mainBtn" onclick="add()">إضافة منشور</button>
+
+<br><br>
 
 <div id="adminList"></div>
+
+<br>
+
+<button class="delete" onclick="closePanel()">إغلاق</button>
 
 </div>
 
@@ -384,25 +596,43 @@ button{
 let posts=[];
 
 /* ===== القوائم ===== */
+
 function show(id, el){
 
-document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.querySelectorAll("section").forEach(sec=>{
+sec.classList.remove("active");
+});
+
 document.getElementById(id).classList.add("active");
 
-document.querySelectorAll(".navItem").forEach(n=>{
-n.classList.remove("active");
+document.querySelectorAll(".navItem").forEach(item=>{
+item.classList.remove("active");
 });
 
 if(el) el.classList.add("active");
 
+document.getElementById("nav").classList.remove("show");
+
 }
 
-/* ===== لودنق ===== */
+/* ===== القائمة بالجوال ===== */
+
+function toggleMenu(){
+document.getElementById("nav").classList.toggle("show");
+}
+
+/* ===== اللودنق ===== */
+
 window.onload=()=>{
-setTimeout(()=>document.getElementById("loading").style.display="none",1000);
+
+setTimeout(()=>{
+document.getElementById("loading").style.display="none";
+},1200);
+
 };
 
-/* ===== لوحة التحكم ===== */
+/* ===== تسجيل الدخول ===== */
+
 function openAdmin(){
 document.getElementById("loginModal").style.display="flex";
 }
@@ -412,38 +642,67 @@ document.getElementById("loginModal").style.display="none";
 }
 
 function togglePass(){
-let i=document.getElementById("pass");
-i.type = i.type==="password" ? "text":"password";
+
+let input=document.getElementById("pass");
+
+input.type = input.type === "password" ? "text" : "password";
+
 }
 
 function check(){
-let p=document.getElementById("pass").value;
-if(p==="1234"){
+
+let pass=document.getElementById("pass").value;
+
+if(pass === "1234"){
+
 closeLogin();
+
 document.getElementById("adminPanel").style.display="block";
+
 }else{
-alert("خطأ");
-}
+
+alert("رمز المرور غير صحيح");
+
 }
 
-/* ===== منشورات ===== */
-function add(){
-let t=document.getElementById("txt").value;
-if(t){
-posts.push(t);
-document.getElementById("txt").value="";
-render();
 }
+
+/* ===== إغلاق اللوحة ===== */
+
+function closePanel(){
+document.getElementById("adminPanel").style.display="none";
+}
+
+/* ===== المنشورات ===== */
+
+function add(){
+
+let txt=document.getElementById("txt");
+
+if(txt.value.trim() !== ""){
+
+posts.unshift(txt.value);
+
+txt.value="";
+
+render();
+
+}
+
 }
 
 function del(i){
+
 posts.splice(i,1);
+
 render();
+
 }
 
 function render(){
 
 let box=document.getElementById("list");
+
 let admin=document.getElementById("adminList");
 
 box.innerHTML="";
@@ -451,18 +710,28 @@ admin.innerHTML="";
 
 posts.forEach((p,i)=>{
 
-box.innerHTML+=`<div class="post">${p}</div>`;
-
-admin.innerHTML+=`
+box.innerHTML += `
 <div class="post">
 ${p}
+</div>
+`;
+
+admin.innerHTML += `
+<div class="post">
+
+${p}
+
 <br>
+
 <button class="delete" onclick="del(${i})">حذف</button>
-</div>`;
+
+</div>
+`;
 
 });
 
 }
+
 render();
 
 </script>
